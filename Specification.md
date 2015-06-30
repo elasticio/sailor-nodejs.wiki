@@ -38,12 +38,12 @@ Rebounded message is sent to exchange process.env.PUBLISH_MESSAGES_TO with routi
 
 4) **Error**
 
-required headers: taskId, execId, userId
-body: json-encoded object in this format: 
-{error: encode({name: '', message: '', stack: ''}), errorInput: encode({...})}
+required headers: taskId, execId, userId  
+body: json-encoded object in this format:   
+{error: encode({name: '', message: '', stack: ''}), errorInput: encode({...})}  
 
-Error is sent to exchange process.env.PUBLISH_MESSAGES_TO 
-with routing key process.env.ERROR_ROUTING_KEY  
+Error is sent to exchange process.env.PUBLISH_MESSAGES_TO  
+with routing key process.env.ERROR_ROUTING_KEY    
 
 
 
