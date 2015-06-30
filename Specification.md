@@ -14,20 +14,24 @@ Example: https://github.com/elasticio/sailor-nodejs/blob/master/.env
 ### Sailor logics: 
 
 1) Check that all required .env vars are present. If some var is missing - raise error and exit with exit code 2.  
-2) Connect to process.env.AMQP_URI and listen incoming messages  
-3) For each incoming message - check that all required headers are present (taskId, execId, userId), decrypt message body (it's encrypted with process.env.MESSAGE_CRYPTO_PASSWORD) and JSON.parse() body to retrieve body as JSON object. It will be "msg" for component execution.
-4) Do JSON.parse(process.env.TASK) to get task as JSON object. 
-5) In task.recipe.nodes find node where {"id": process.env.STEP_ID}. From that node we need: compId, function.
-6) Get task.data[process.env.STEP_ID]. It will be "cfg" for component execution.
-7) Execute component function (function name you found on step 5) with given "msg" (received on step 3) and "cfg" (received on step 5) and listen for events: "error", "data", "rebound", "end"  
-8) When error happened: ...   
-9) When rebound received: ...   
-10) When data received: ...   
-11) When end received: ...   
-12) On timeout: ...   
+2) Connect to process.env.AMQP_URI and listen incoming messages   
+3) For each incoming message:    
+  3.1) check that all required headers are present (taskId, execId, userId)  
+  3.2) decrypt message body (it's encrypted with process.env.MESSAGE_CRYPTO_PASSWORD) and do JSON.parse() to retrieve body as JSON object. It will be "msg" for component execution.  
+  3.3) Do JSON.parse(process.env.TASK) to get task as JSON object.   
+  3.4) In task.recipe.nodes find node where {"id": process.env.STEP_ID}. From node we need: compId, function.  
+  3.5) Get task.data[process.env.STEP_ID]. It will be "cfg" for component execution.  
+  3.6) Execute component function (function name you found on step 3.4) with given "msg" (received on step 3.2) and "cfg" (received on step 3.5) and listen for events: "error", "data", "rebound", "end"    
+3.7) When error happened: create an object in this format: 
+{error: {name: '..', message: '...', stack: '..'}, errorInput: ...}   
+encode with MESSAGE_CRYPTO_PASSWORD "error" and "errorInput" and send error to exchange 
+3.8) When rebound received: ...     
+3.9) When data received: ...     
+3.10) When end received: ...     
+3.11) On timeout: ...     
+    
+### Format of messages:     
   
-### Format of messages:   
-
 1) **Incoming message** (from process.env.LISTEN_MESSAGES_ON queue)   
 
 required headers: taskId, execId, userId  
