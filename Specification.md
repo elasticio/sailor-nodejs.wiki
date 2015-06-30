@@ -13,7 +13,7 @@ Example: https://github.com/elasticio/sailor-nodejs/blob/master/.env
 
 ### Sailor logics: 
 
-1) Check that all required .env vars are present. If some var is missing - raise error and exit with exit code 2.  
+1) Check that all required .env vars are present. If some var is missing - raise error and exit with exit code 1.  
 2) Connect to process.env.AMQP_URI and listen incoming messages   
 3) For each incoming message:    
   3.1) check that all required headers are present (taskId, execId, userId)  
