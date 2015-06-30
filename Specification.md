@@ -23,7 +23,7 @@ If required header is missing - raise error.
 
 2) **Outgoing message**
 
-required headers: taskId, execId, userId  
+required headers: taskId, execId, userId + stepId, compId, function, start, end
 body: json-encoded object  
 body should be encrypted using process.env.MESSAGE_CRYPTO_PASSWORD   
 
@@ -31,14 +31,14 @@ Outgoing message is sent to exchange process.env.PUBLISH_MESSAGES_TO with routin
 
 3) **Rebound**
 
-required headers: taskId, execId, userId, reboundReason, reboundIteration, expiration 
+required headers: taskId, execId, userId, reboundReason, reboundIteration, expiration + stepId, compId, function, start, end 
 body: body of message which was incoming (it's encrypted)
 
 Rebounded message is sent to exchange process.env.PUBLISH_MESSAGES_TO with routing key process.env.REBOUND_ROUTING_KEY  
 
 4) **Error**
 
-required headers: taskId, execId, userId  
+required headers: taskId, execId, userId  + stepId, compId, function, start, end 
 body: json-encoded object in this format:   
 {error: encode({name: '', message: '', stack: ''}), errorInput: encode({...})}  
 
@@ -48,4 +48,3 @@ with routing key process.env.ERROR_ROUTING_KEY
 
 
  
-
