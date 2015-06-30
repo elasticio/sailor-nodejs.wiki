@@ -29,7 +29,7 @@ body should be encrypted using process.env.MESSAGE_CRYPTO_PASSWORD
 
 Outgoing message is sent to exchange process.env.PUBLISH_MESSAGES_TO with routing key process.env.DATA_ROUTING_KEY  
 
-3) ** Rebound**
+3) **Rebound**
 
 required headers: taskId, execId, userId, reboundReason, reboundIteration, expiration 
 body: body of message which was incoming (it's encrypted)
