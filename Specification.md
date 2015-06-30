@@ -9,6 +9,18 @@
 **process.env.REBOUND_ROUTING_KEY** =5559edd38968ec0736000003.test_exec.step_1.rebound - Routing key for rebounds.  
 **process.env.DATA_ROUTING_KEY** =5559edd38968ec0736000003.test_exec.step_1.message - Routing key for outgoing messages.  
 
+### Sailor logics: 
+
+1) Connect to process.env.AMQP_URI and listen incoming messages
+2) For each incoming message - check that all required headers are present (taskId, execId, userId) and decrypt message body (it's encrypted with process.env.MESSAGE_CRYPTO_PASSWORD). 
+3) Find in process.env.TASK by process.env.STEP_ID: componentId, function name to execute, and data for this step
+4) Execute component function and listen for events: error, data, rebound, end
+5) When error happened: ... 
+6) When rebound received: ... 
+7) When data received: ... 
+8) When end received: ... 
+9) On timeout: ... 
+
 ### Format of messages: 
 
 1) **Incoming message** (from process.env.LISTEN_MESSAGES_ON queue)   
