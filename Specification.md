@@ -9,7 +9,7 @@ Example: https://github.com/elasticio/sailor-nodejs/blob/master/.env
 **process.env.ERROR_ROUTING_KEY** =5559edd38968ec0736000003.test_exec.step_1.error - Routing key for errors.  
 **process.env.REBOUND_ROUTING_KEY** =5559edd38968ec0736000003.test_exec.step_1.rebound - Routing key for rebounds.  
 **process.env.DATA_ROUTING_KEY** =5559edd38968ec0736000003.test_exec.step_1.message - Routing key for outgoing messages.  
-**process.env.MESSAGE_CRYPTO_PASSWORD** = password with which RabbitMQ message bodies are encrypted. Is used to decrypt incoming messages body and to encrypt outgoing message bodies.
+**process.env.MESSAGE_CRYPTO_PASSWORD** = password with which RabbitMQ message bodies are encrypted. Is used to decrypt incoming message body and to encrypt outgoing messages and errors and rebound bodies.
 
 ### Sailor logics: 
 
