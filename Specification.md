@@ -7,6 +7,7 @@ Example: https://github.com/elasticio/sailor-nodejs/blob/master/.env
 **process.env.LISTEN_MESSAGES_ON** - Name of the queue to get incoming messages from.  
 **process.env.PUBLISH_MESSAGES_TO** - Rabbit exchange to publish messages to.  
 **process.env.ERROR_ROUTING_KEY** - Routing key for errors.  
+**process.env.SNAPSHOT_ROUTING_KEY** - Routing key for snapshots.  
 **process.env.REBOUND_ROUTING_KEY** - Routing key for rebounds.  
 **process.env.DATA_ROUTING_KEY** - Routing key for outgoing messages.  
 **process.env.MESSAGE_CRYPTO_PASSWORD** - password with which RabbitMQ message bodies are encrypted. Is used to decrypt incoming message body and to encrypt outgoing messages and errors and rebound bodies.
