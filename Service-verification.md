@@ -1,6 +1,6 @@
 1) Service is a script which is executed with these .env vars:   
 
-POST_RESULT_URL - URL where to POST the result of execution (JSON)
+POST_RESULT_URL - URL where to POST the result of execution (JSON)  
 CFG - JSON with user keys  
 ACTION_OR_TRIGGER - which action or trigger to execute     
 GET_MODEL_METHOD - 'getMetaModel'
